@@ -315,6 +315,14 @@ def truncate_string(text: str, length: int = 40) -> str:
     """
     return text[:length - 3] + "..." if len(text) > length else text
 
+def format_search_result(index: int, title: str, length: str, author: str) -> str:
+    shown = truncate_string(title or "", 60)
+    line = f"{index}. `[{length}]` **{shown}**"
+    name = truncate_string(author or "", 40)
+    if name:
+        line = f"{line} — {name}"
+    return line
+
 async def dispatch_message(
     ctx: Union[commands.Context, discord.Interaction, TempCtx],
     content: Union[str, discord.Embed] = None,
