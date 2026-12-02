@@ -45,6 +45,7 @@
             "nowplayingDesc": "**Jetzt wird abgespielt:**\n```{0}```",
             "nowplayingField": "Als nächstes:",
             "nowplayingLink": "Auf {0} anhören",
+            "nowplayingAlbum": "**Album:** {0}",
             "playlistLoad": " 🎶 Die Wiedergabeliste **{0}** mit `{1}` Songs wurde zur Warteschlange hinzugefügt.",
             "trackLoad": "**[{0}](<{1}>)** von **{2}** (`{3}`) wurde zum Abspielen hinzugefügt.\n",
             "trackLoadPos": "**[{0}](<{1}>)** von **{2}** (`{3}`) wurde in der Warteschlange zu Position **{4}** hinzugefügt.\n"

@@ -30,6 +30,7 @@ from discord.ext import commands
 from typing import TYPE_CHECKING, List, Callable
 
 from .config import Config
+from .spotify_metadata import album_token, explicit_token, year_token
 from .utils import format_ms
 
 if TYPE_CHECKING:
@@ -64,6 +65,9 @@ class PlayerPlaceholder:
             "track_requester_avatar": self.track_requester_avatar,
             "track_source_name": self.track_source_name,
             "track_source_emoji": self.track_source_emoji,
+            "track_explicit": self.track_explicit,
+            "track_album": self.track_album,
+            "track_year": self.track_year,
             "queue_length": self.queue_length,
             "volume": self.volume,
             "dj": self.dj,
@@ -129,6 +133,27 @@ class PlayerPlaceholder:
     @ensure_track
     def track_source_emoji(self, track: Track) -> str:
         return track.emoji
+
+    def track_explicit(self) -> str:
+        current = self.get_current()
+        if not current or not isinstance(current.info, dict):
+            return ""
+        value = explicit_token(current.info)
+        return "" if value is None else value
+
+    def track_album(self) -> str:
+        current = self.get_current()
+        if not current or not isinstance(current.info, dict):
+            return ""
+        value = album_token(current.info)
+        return "" if value is None else value
+
+    def track_year(self) -> str:
+        current = self.get_current()
+        if not current or not isinstance(current.info, dict):
+            return ""
+        value = year_token(current.info)
+        return "" if value is None else value
     
     def track_thumbnail(self) -> str:
         if not self.player or not self.player.current:

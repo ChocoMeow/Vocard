@@ -45,6 +45,7 @@
             "nowplayingDesc": "**Lecture en cours :**\n```{0}```",
             "nowplayingField": "À suivre :",
             "nowplayingLink": "Écouter sur {0}",
+            "nowplayingAlbum": "**Album :** {0}",
             "playlistLoad": " 🎶 La playlist **{0}** avec `{1}` chansons a été ajoutée à la file.",
             "trackLoad": "**[{0}](<{1}>)** de **{2}** (`{3}`) a été ajoutée et commencera à jouer.\n",
             "trackLoadPos": "**[{0}](<{1}>)** de **{2}** (`{3}`) a été ajoutée à la file à la position **{4}**\n"

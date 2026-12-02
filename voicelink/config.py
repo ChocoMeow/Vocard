@@ -80,6 +80,8 @@ class Config:
         self.mongodb_url: str = settings.get("mongodb_url") or os.getenv("MONGODB_URL")
         self.mongodb_name: str = settings.get("mongodb_name") or os.getenv("MONGODB_NAME")
         self.genius_token: str = settings.get("genius_token") or os.getenv("GENIUS_TOKEN")
+        self.spotify_client_id: str = settings.get("spotify_client_id") or os.getenv("SPOTIFY_CLIENT_ID")
+        self.spotify_client_secret: str = settings.get("spotify_client_secret") or os.getenv("SPOTIFY_CLIENT_SECRET")
         self.musixmatch_token: str = settings.get("musixmatch_token") or os.getenv("MUSIXMATCH_TOKEN")
         
         self.invite_link: str = "https://discord.gg/wRCgB7vBQv"
