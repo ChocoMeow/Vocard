@@ -37,7 +37,7 @@ from function import (
 
 from voicelink import MongoDBHandler, LangHandler, Config
 from voicelink.views import SearchView, QueueView, LinkView, LyricsView, HelpView
-from voicelink.utils import format_ms, format_to_ms, truncate_string, dispatch_message, send_localized_message
+from voicelink.utils import format_ms, format_to_ms, truncate_string, format_search_result, dispatch_message, send_localized_message
 
 async def nowplay(ctx: commands.Context, player: voicelink.Player):
     track = player.current
@@ -238,7 +238,7 @@ class Basic(commands.Cog):
             return await send_localized_message(ctx, "player.errors.noTrackFound")
 
         texts = await LangHandler.get_lang(ctx.guild.id, "search.title", "search.desc", "common.status.live", "player.playback.trackLoadPos", "player.playback.trackLoad", "search.wait", "search.success")
-        query_track = "\n".join(f"`{index}.` `[{track.formatted_length}]` **{track.title[:35]}**" for index, track in enumerate(tracks[0:10], start=1))
+        query_track = "\n".join(format_search_result(index, track.title, track.formatted_length, track.author) for index, track in enumerate(tracks[0:10], start=1))
         embed = discord.Embed(title=texts[0].format(query), description=texts[1].format(Config().get_source_config(search_type.display_name, "emoji"), search_type.display_name, len(tracks[0:10]), query_track), color=Config().embed_color)
         view = SearchView(tracks=tracks[0:10], texts=[texts[5], texts[6]])
         view.response = await dispatch_message(ctx, embed, view=view, ephemeral=True)
