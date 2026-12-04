@@ -367,7 +367,7 @@ class Basic(commands.Cog):
                 return await send_localized_message(ctx, "player.controls.pause.vote", ctx.author, len(player.pause_votes), required)
 
         await player.set_pause(True, ctx.author)
-        await send_localized_message(ctx, player.controls.pause.success, ctx.author)
+        await send_localized_message(ctx, "player.controls.pause.success", ctx.author)
 
     @commands.hybrid_command(name="resume", aliases=get_aliases("resume"))
     @commands.dynamic_cooldown(cooldown_check, commands.BucketType.guild)
