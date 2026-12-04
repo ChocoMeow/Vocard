@@ -58,6 +58,7 @@ from .mongodb import MongoDBHandler
 from .language import LangHandler
 from .views import InteractiveController
 from .utils import format_ms, dispatch_message
+from .spotify_metadata import enrich_spotify_tracks
 
 if TYPE_CHECKING:
     from .ipc import IPCClient
@@ -463,7 +464,10 @@ class Player(VoiceProtocol):
         
         self._updating = True
 
-        try:            
+        try:
+            if self.current:
+                await enrich_spotify_tracks([self.current])
+
             embed, view = self.build_embed(self.current), InteractiveController(self)
             if not self.controller:
                 if request_channel_data := self.settings.get("music_request_channel"):

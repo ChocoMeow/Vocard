@@ -38,16 +38,25 @@ from function import (
 from voicelink import MongoDBHandler, LangHandler, Config
 from voicelink.views import SearchView, QueueView, LinkView, LyricsView, HelpView
 from voicelink.utils import format_ms, format_to_ms, truncate_string, dispatch_message, send_localized_message
+from voicelink.spotify_metadata import append_nowplaying, enrich_spotify_tracks, format_search_row
 
 async def nowplay(ctx: commands.Context, player: voicelink.Player):
     track = player.current
     if not track:
         return await send_localized_message(ctx, 'player.errors.noTrackPlaying', ephemeral=True)
 
-    texts = await LangHandler.get_lang(ctx.guild.id, "player.playback.nowplayingDesc", "player.playback.nowplayingField", "player.playback.nowplayingLink")
+    texts = await LangHandler.get_lang(ctx.guild.id, "player.playback.nowplayingDesc", "player.playback.nowplayingField", "player.playback.nowplayingLink", "player.playback.nowplayingAlbum")
+    await enrich_spotify_tracks([track])
+    info = track.info if isinstance(track.info, dict) else None
+    album_line = None
+    if info and info.get("albumName"):
+        album_name = info.get("albumName")
+        year = info.get("releaseYear")
+        album_line = texts[3].format(f"{album_name} ({year})" if year else album_name)
+
     upnext = "\n".join(f"`{index}.` `[{track.formatted_length}]` [{truncate_string(track.title)}]({track.uri})" for index, track in enumerate(player.queue.tracks()[:2], start=2))
-    
-    embed = discord.Embed(description=texts[0].format(track.title), color=Config().embed_color)
+
+    embed = discord.Embed(description=append_nowplaying(texts[0].format(track.title), info, album_line), color=Config().embed_color)
     embed.set_author(
         name=track.requester.display_name,
         icon_url=track.requester.display_avatar.url
@@ -238,9 +247,11 @@ class Basic(commands.Cog):
             return await send_localized_message(ctx, "player.errors.noTrackFound")
 
         texts = await LangHandler.get_lang(ctx.guild.id, "search.title", "search.desc", "common.status.live", "player.playback.trackLoadPos", "player.playback.trackLoad", "search.wait", "search.success")
-        query_track = "\n".join(f"`{index}.` `[{track.formatted_length}]` **{track.title[:35]}**" for index, track in enumerate(tracks[0:10], start=1))
-        embed = discord.Embed(title=texts[0].format(query), description=texts[1].format(Config().get_source_config(search_type.display_name, "emoji"), search_type.display_name, len(tracks[0:10]), query_track), color=Config().embed_color)
-        view = SearchView(tracks=tracks[0:10], texts=[texts[5], texts[6]])
+        shown = tracks[0:10]
+        await enrich_spotify_tracks(shown)
+        query_track = "\n".join(format_search_row(index, track.formatted_length, track.title[:35], track.info) for index, track in enumerate(shown, start=1))
+        embed = discord.Embed(title=texts[0].format(query), description=texts[1].format(Config().get_source_config(search_type.display_name, "emoji"), search_type.display_name, len(shown), query_track), color=Config().embed_color)
+        view = SearchView(tracks=shown, texts=[texts[5], texts[6]])
         view.response = await dispatch_message(ctx, embed, view=view, ephemeral=True)
 
         await view.wait()

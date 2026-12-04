@@ -4,6 +4,8 @@
     "mongodb_url": "YOUR_MONGODB_URL",
     "mongodb_name": "YOUR_MONGODB_DB_NAME",
     "genius_token": "YOUR_GENIUS_TOKEN",
+    "spotify_client_id": "",
+    "spotify_client_secret": "",
     "musixmatch_token": "YOUR_MUSIXMATCH_API_KEY",
     "nodes": {
         "DEFAULT": {
@@ -117,7 +119,7 @@
     "default_controller": {
         "embeds": {
             "active": {
-                "description": "**Now Playing: ```[@@track_name@@]```\nLink: [Click Me](@@track_url@@) | Requester: @@track_requester_mention@@ | DJ: @@dj@@**",
+                "description": "**Now Playing: ```[@@track_name@@]```@@track_explicit@@\n{{track_album ?? **Album:** @@track_album@@}}@@track_year@@\nLink: [Click Me](@@track_url@@) | Requester: @@track_requester_mention@@ | DJ: @@dj@@**",
                 "footer": {
                     "text": "Queue Length: @@queue_length@@ | Duration: @@track_duration@@ | Volume: @@volume@@% {{loop_mode != 'Off' ?? | Repeat: @@loop_mode@@}}"
                 },

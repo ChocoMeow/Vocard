@@ -45,6 +45,7 @@
             "nowplayingDesc": "**Aktualnie odtwarzane:**\n```{0}```",
             "nowplayingField": "Następne:",
             "nowplayingLink": "Słuchaj na: {0}",
+            "nowplayingAlbum": "**Album:** {0}",
             "playlistLoad": " 🎶 Dodano playlistę **{0}** z `{1}` pozycjami do kolejki.",
             "trackLoad": "Rozpoczęto odtwarzanie **[{0}](<{1}>)** autorstwa **{2}** (`{3}`).\n",
             "trackLoadPos": "Dodano **[{0}](<{1}>)** autorstwa **{2}** (`{3}`) do kolejki na pozycji **{4}**\n"
