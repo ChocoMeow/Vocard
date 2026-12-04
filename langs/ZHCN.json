@@ -45,6 +45,8 @@
             "nowplayingDesc": "**正在播放:**\n```{0}```",
             "nowplayingField": "即将播放:",
             "nowplayingLink": "在 {0} 收听",
+            "nowplayingArtist": "**艺术家：** {0}",
+            "nowplayingSource": "**来源：** {0}",
             "playlistLoad": " 🎶 已将播放列表 **{0}** 的 `{1}` 首歌添加到队列中。",
             "trackLoad": "已添加 **[{0}](<{1}>)** - **{2}** (`{3}`) 并开始播放。\n",
             "trackLoadPos": "已添加 **[{0}](<{1}>)** - **{2}** (`{3}`) 到队列位置 **{4}**\n"

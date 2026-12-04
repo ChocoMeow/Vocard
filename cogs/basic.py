@@ -44,10 +44,13 @@ async def nowplay(ctx: commands.Context, player: voicelink.Player):
     if not track:
         return await send_localized_message(ctx, 'player.errors.noTrackPlaying', ephemeral=True)
 
-    texts = await LangHandler.get_lang(ctx.guild.id, "player.playback.nowplayingDesc", "player.playback.nowplayingField", "player.playback.nowplayingLink")
+    texts = await LangHandler.get_lang(ctx.guild.id, "player.playback.nowplayingDesc", "player.playback.nowplayingField", "player.playback.nowplayingLink", "player.playback.nowplayingArtist", "player.playback.nowplayingSource")
     upnext = "\n".join(f"`{index}.` `[{track.formatted_length}]` [{truncate_string(track.title)}]({track.uri})" for index, track in enumerate(player.queue.tracks()[:2], start=2))
-    
-    embed = discord.Embed(description=texts[0].format(track.title), color=Config().embed_color)
+
+    description = texts[0].format(track.title)
+    description += "\n" + texts[3].format(track.author)
+    description += "\n" + texts[4].format(track.source.title())
+    embed = discord.Embed(description=description, color=Config().embed_color)
     embed.set_author(
         name=track.requester.display_name,
         icon_url=track.requester.display_avatar.url

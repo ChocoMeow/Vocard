@@ -45,6 +45,8 @@
             "nowplayingDesc": "**In riproduzione:**\n```{0}```",
             "nowplayingField": "Prossimo brano:",
             "nowplayingLink": "Ascolta su {0}",
+            "nowplayingArtist": "**Artista:** {0}",
+            "nowplayingSource": "**Fonte:** {0}",
             "playlistLoad": " 🎶 Aggiunta la playlist **{0}** con `{1}` canzoni alla coda.",
             "trackLoad": "Aggiunto **[{0}](<{1}>)** di **{2}** (`{3}`) per iniziare la riproduzione.\n",
             "trackLoadPos": "Aggiunto **[{0}](<{1}>)** di **{2}** (`{3}`) alla coda in posizione **{4}**\n"
