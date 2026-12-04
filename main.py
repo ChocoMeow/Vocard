@@ -21,7 +21,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+import asyncio
 import discord
+import signal
 import sys
 import os
 import aiohttp
@@ -31,7 +33,7 @@ import function as func
 
 from discord.ext import commands
 from logging.handlers import TimedRotatingFileHandler
-from voicelink import Config, LangHandler, MongoDBHandler, IPCClient, VoicelinkException
+from voicelink import Config, LangHandler, MongoDBHandler, IPCClient, VoicelinkException, Player
 from voicelink.utils import dispatch_message
 
 class Translator(discord.app_commands.Translator):
@@ -69,6 +71,30 @@ class Vocard(commands.Bot):
         super().__init__(*args, **kwargs)
 
         self.ipc_client: IPCClient
+        self._shutting_down = False
+
+    def _request_shutdown(self) -> None:
+        """One-shot SIGTERM callback. A second signal does not start another shutdown."""
+        if self._shutting_down:
+            return
+
+        self._shutting_down = True
+        asyncio.create_task(self._shutdown())
+
+    async def _shutdown(self) -> None:
+        """Leave every voice client, then close. Does not write last-session.json."""
+        func.logger.info("Shutdown signal received; leaving voice channels.")
+        for client in list(self.voice_clients):
+            try:
+                if isinstance(client, Player):
+                    await client.teardown()
+                else:
+                    await client.disconnect(force=True)
+            except Exception as exc:
+                guild = getattr(client, "guild", None)
+                func.logger.error(f"Failed to leave voice in guild {guild}.", exc_info=exc)
+
+        await self.close()
 
     async def on_message(self, message: discord.Message, /) -> None:
         # Ignore messages from bots or DMs
@@ -106,6 +132,12 @@ class Vocard(commands.Bot):
         await self.process_commands(message)
 
     async def setup_hook(self) -> None:
+        # Leave voice on SIGTERM. The debug Stop-Bot button still owns last-session.json.
+        try:
+            asyncio.get_running_loop().add_signal_handler(signal.SIGTERM, self._request_shutdown)
+        except NotImplementedError:
+            func.logger.warning("Could not install SIGTERM handler for graceful voice leave.")
+
         # Connecting to MongoDB
         await MongoDBHandler.init(bot_config.mongodb_url, bot_config.mongodb_name)
 
